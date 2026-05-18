@@ -1,0 +1,145 @@
+/* variables globales para simplificar  */
+:root {
+    --color-primario: #1aab8a;
+    --color-error: #d9534f;
+    --color-borde: #ccc;
+    --color-negro: #000;
+    --radio: 6px; /* bordes redondeados */
+}
+
+/* reset: borro margenes por defecto del navegador y uso border-box */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background: #f4f4f4;
+    color: #333;
+}
+
+/* caja del formulario */
+.contenedor {
+    max-width: 1000px;
+    margin: 45px auto; /* centrado horizontal */
+    background: #fff;
+    padding: 32px;
+    border-radius: var(--radio);
+    border: 3px solid var(--color-negro);
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);  
+}
+
+h1 {
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 24px;
+    color: var(--color-negro);
+    padding-bottom: 10px;
+}
+
+/* grid de 2 columnas para los primeros campos */
+.fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    margin-bottom: 0px;
+}
+
+/* cada campo es flex en columna: label arriba, input abajo */
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+/* texto chico dentro del label, ej: "(Debe seleccionar al menos 2)" */
+label small {
+    font-weight: normal;
+    color: #777;
+}
+
+/* estilos base para inputs, selects y textarea */
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    transition: border-color .2s; /* animación suave al cambiar borde */
+}
+
+/* al hacer click en un campo se pone el borde verde  */
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primario);
+}
+
+/* el textarea se puede agrandar solo verticalmente */
+textarea {
+    resize: vertical;
+}
+
+/* sucursal bloqueada mientras no se elija bodega */
+select:disabled {
+    background: #f0f0f0;
+    cursor: not-allowed;
+}
+
+/* checkboxes de materiales en fila, con salto si no caben */
+.checkboxes-grupo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.checkboxes-grupo label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+/* boton guardar */
+.btn-guardar {
+    background-color: #1aab8a;
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    border-radius: var(--radio);
+    cursor: pointer;
+    width: 50%;
+    display: block;        
+    margin: 8px auto 0;   
+    transition: background-color .2s;
+}
+
+.btn-guardar:hover    { background-color: #159474; } /* hover más oscuro */
+.btn-guardar:active   { background-color: #117a60; } /* click más oscuro aún */
+.btn-guardar:disabled { background-color: #aaa; cursor: not-allowed; }
+
+/* mensaje de éxito o error después de guardar */
+.mensaje {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: var(--radio);
+    font-size: 15px;
+    text-align: center;
+}

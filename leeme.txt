@@ -1,0 +1,73 @@
+Tecnologias utilizadas: 
+- HTML5 
+- CSS3 
+- JavaScript ES6+
+- PHP 8.1.25
+- PostgreSQL 18.4
+- Apache 2.4.58
+
+-----------------------------------
+PASOS PARA INSTALAR EL PROYECTO
+-----------------------------------
+
+1. CREAR LA BASE DE DATOS
+   - Abrir pgAdmin o línea de comandos de PostgreSQL
+   - Ejecutar: CREATE DATABASE sistema_de_productos;
+   O desde terminal:
+     psql -U postgres -c "CREATE DATABASE sistema_de_productos;"
+
+2. EJECUTAR EL SCRIPT SQL
+   - Abrir el archivo script.sql
+   - Ejecutarlo en la base de datos recién creada
+
+   Desde terminal:
+     psql -U postgres -d sistema_de_productos -f script.sql
+
+   Desde pgAdmin:
+     - Conectar a la BD sistema_de_productos
+     - Abrir Query Tool
+     - Copiar todo script.sql y ejecutar (F5)
+
+3. CONFIGURAR LA CONEXIÓN A LA BD
+   - Abrir php/db.php
+   - Configurar:
+     $host   = 'localhost';
+     $port   = '5432';
+     $dbname = 'sistema_de_productos';
+     $user   = 'postgres';
+     $pass   = 'tu_contraseña';
+
+4. COLOCAR EL PROYECTO EN EL SERVIDOR
+   - XAMPP: Copiar carpeta a C:\xampp\htdocs\
+
+5. ACCEDER AL SISTEMA
+   - Navegador: http://localhost/registro_productos/index.html
+   (Reemplazar "registro_productos" por el nombre de tu carpeta)
+
+----------------------------------------------------------------------
+
+DATOS INICIALES (se cargan con script.sql)
+
+BODEGAS: Bodega 1, Bodega 2, Bodega 3
+
+SUCURSALES:
+  - Bodega 1 tiene: Sucursal 1A y Sucursal 1B
+  - Bodega 2 tiene: Sucursal 2A y Sucursal 2B
+  - Bodega 3 tiene: Sucursal 3A y Sucursal 3B
+
+MONEDAS: Peso Chileno, Peso Argentino, Peso Uruguayo, Dolar
+
+MATERIALES: Plástico, Metal, Madera, Vidrio, Textil
+
+----------------------------------------
+CÓMO USAR EL SISTEMA
+
+1. Completar todos los campos del formulario
+2. Código: letras y números (5-15 caracteres)
+3. Nombre: entre 2 y 50 caracteres
+4. Precio: número positivo con máximo 2 decimales
+5. Seleccionar al menos 2 materiales
+6. Seleccionar bodega, sucursal y moneda
+7. Descripción: entre 10 y 1000 caracteres
+8. Clic en "Guardar Producto"
+9. Si todo está bien, verás "Producto guardado correctamente"
